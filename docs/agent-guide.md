@@ -4,7 +4,9 @@
 
 The operator has started the Mac host and supplied its CDP endpoint. Your environment can connect to the Mac through Tailscale and allows remote browser control. A browser proxy restriction alone does not establish authorization to use another route.
 
-Clone this private repository with an authorized GitHub account, or receive a clean source archive from the owner. Install dependencies with `npm ci`. The remote client runs on Node.js 22+ on Linux or macOS.
+Clone this public repository without GitHub authentication and install dependencies with `npm ci`. Source access does not grant access to the Mac browser; its Tailscale policy still applies. The remote client runs on Node.js 22+ on Linux or macOS.
+
+Use one Agent per browser instance. The kit does not enforce a single-client limit, allocate browser instances to Agents, or coordinate concurrent operations.
 
 ## Verify the connection
 
@@ -52,7 +54,7 @@ In Playwright, `browser.close()` on this CDP-attached connection disconnects the
 
 The CDP connection uses the existing browser context. The example must not create a separate temporary context that loses the operator's test login. Closing a client connection must leave the Mac's browser alive. Never call the CDP `Browser.close` method.
 
-For each acceptance task, identify the expected outcome before acting. Distinguish reading pages from operations that create or alter business data. When sign-in is required, ask the operator to sign in to the dedicated Chrome window. Do not read their normal Chrome profile.
+For each browser task, identify the expected outcome before acting. Distinguish reading pages from operations that create or alter business data. When sign-in is required, ask the operator to sign in to the dedicated Chrome window. Do not read their normal Chrome profile.
 
 ## Report results
 

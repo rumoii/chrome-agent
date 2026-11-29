@@ -7,9 +7,10 @@ Use the repository https://github.com/sukbearai/chrome-agent.
 Read README.md, AGENTS.md, and docs/agent-guide.md.
 
 The Mac host is already running. Do not run the host command on your machine.
+Use this browser as a single Agent; do not delegate concurrent browser control.
 CDP endpoint: <http://Mac-MagicDNS-name:port>
 Target application: <URL reachable by the Mac>
-Acceptance steps and expected results: <list>
+Task steps and expected results: <list>
 Permitted writes to the application: <none, or explicit operations>
 Evidence destination: <local output directory outside Git>
 

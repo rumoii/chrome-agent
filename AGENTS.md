@@ -3,6 +3,7 @@
 This repository connects an authorized remote agent to an isolated Chrome browser on a Mac through Tailscale. Read `README.md` and `docs/agent-guide.md` before operating it.
 
 - The default product branch is `main`.
+- Use one Agent per browser instance. Do not add multi-Agent allocation, browser pools, or concurrent control unless the user changes this scope explicitly.
 - Keep personal hostnames, private IP addresses, credentials, cookies, screenshots, browser profiles, logs, and runtime state out of Git.
 - Host commands run on the Mac. Remote clients use `probe`, `endpoint`, or the Playwright example. Do not run `host` on a remote Linux bot expecting a Mac browser to appear.
 - Use the shared discovery helper. Both HTTP discovery and WebSocket upgrade require `Host: localhost`; do not replace it with Node's built-in fetch or WebSocket without verifying equivalent behavior.

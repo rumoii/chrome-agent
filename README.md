@@ -1,6 +1,8 @@
 # Chrome Agent
 
-让远程 Agent 通过 Tailscale 操作 Mac 上的独立 Chrome，测试 Mac 能访问的 Web 应用。无需给每个 Web 应用配置转发，也不需要 Cloudflare Tunnel 或 VNC。
+给单个 Agent 一个独立的 Mac 本机 Chrome。Agent 通过 CDP 操作网页，使用专用资料目录保存登录状态，并访问 Mac 能访问的本机、内网和互联网应用。Tailscale 提供远程连接通道。
+
+适用于网页操作、排障、自动化和 Web 验收。换应用时新开标签页即可，不需要给每个应用配置转发。
 
 ```text
 Grok Bot / Muse / 其他获准的 Agent
@@ -14,6 +16,14 @@ Mac 能访问的 Web 应用
 
 本仓库提供连接工具与 Agent 接入说明，不是 Grok 或 Muse 的官方插件。Agent 环境必须允许运行 Node.js、安装依赖，以及连接 tailnet。它不会改变平台的浏览器策略，也不用于绕过管理员限制。
 
+## 当前范围
+
+- 为单个 Agent 启动独立 Chrome，保留专用资料目录，避免混用日常浏览器数据。
+- 提供 CDP 发现、连接检查和 Playwright 示例，支持打开页面、点击、输入和截图。
+- 前台运行，按 Ctrl+C 清理本次 Chrome 和转发，保留其他服务。
+- 暂不做多 Agent 分配、浏览器池或并发协调。单 Agent 是使用约定，不是连接数量限制；不要让多个 Agent 同时操作同一实例。
+- 不配置开机自启或故障自动恢复。独立资料目录也不是操作系统安全沙箱。
+
 ## 在 Mac 上启动
 
 准备 Google Chrome、Node.js 22+ 和已登录的 Tailscale CLI。远程设备需要加入能够访问该 Mac 的 tailnet。
@@ -25,7 +35,7 @@ npm ci
 node bin/cdp-kit.mjs host
 ```
 
-私有仓库需要 GitHub 权限，也可以先运行 `gh repo clone sukbearai/chrome-agent`。
+本仓库公开可见，克隆无需 GitHub 登录。读取源代码不代表获得 Mac 浏览器的访问权限，CDP 连接仍由你的 Tailscale 网络与访问策略控制。
 
 命令在前台运行，启动独立 Chrome，确认 CDP 只监听回环地址，再配置 Tailscale TCP 转发。启动成功后输出连接地址。保持该终端运行，按 Ctrl+C 停止本次浏览器和转发。
 
@@ -35,7 +45,7 @@ node bin/cdp-kit.mjs host
 node bin/cdp-kit.mjs host --cdp-port 9324 --tailnet-port 9323
 ```
 
-默认资料目录为 `~/Library/Application Support/chrome-agent/chrome`。不会复用日常 Chrome 或 `~/chrome-agent`。停止后保留专用资料目录，便于保留测试账号登录状态。
+默认资料目录为 `~/Library/Application Support/chrome-agent/chrome`。不会复用日常 Chrome，也不会接管已有的其他浏览器资料目录。停止后保留专用资料目录，便于保留授权账号的登录状态。
 
 Mac 需要保持联网、唤醒。没有安装开机自启，也不会自动更改睡眠设置。
 
@@ -61,7 +71,7 @@ node examples/playwright.mjs \
 
 示例新建标签页，输出标题，保存截图，然后关闭本次标签页并断开客户端。Mac 上的 Chrome 保持运行。更多说明见 [Agent 接入指南](docs/agent-guide.md)。
 
-把 [Agent 任务模板](docs/agent-prompt.md) 连同仓库交给 Grok Bot 或 Muse，填入 CDP 入口、目标页面和验收步骤即可。后续换应用只需修改目标 URL。
+把 [Agent 任务模板](docs/agent-prompt.md) 连同仓库交给 Grok Bot 或 Muse，填入 CDP 入口、目标页面、任务步骤和允许的操作即可。后续换应用只需修改目标 URL。
 
 ## 为什么不能直接把域名交给 CDP 客户端
 
