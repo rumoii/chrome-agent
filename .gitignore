@@ -1,0 +1,12 @@
+node_modules/
+*.log
+*.png
+.DS_Store
+.env
+.env.*
+artifacts/
+screenshots/
+downloads/
+profiles/
+chrome-agent/
+*.cdp-kit-lock/
